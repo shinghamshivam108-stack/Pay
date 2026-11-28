@@ -3,83 +3,211 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jaiswal Kirana Store - Udhar Payment</title>
+    <title>Jaiswal Kirana Store Mishrauliya SJ - Instant Pay</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-        body { background-color: #f1f5f9; margin: 0; padding: 20px 12px; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
-        .card { background: #ffffff; padding: 24px 20px; border-radius: 16px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1); width: 100%; max-width: 400px; text-align: center; }
-        .store-badge { background: #eff6ff; color: #1d4ed8; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; display: inline-block; margin-bottom: 12px; }
-        .store-name { font-size: 20px; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
-        .store-sub { font-size: 13px; color: #64748b; margin-bottom: 20px; }
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 0; }
+        body { background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 16px; }
         
-        .bill-card { background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 12px; padding: 16px; margin-bottom: 20px; text-align: left; }
-        .bill-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; color: #475569; }
-        .bill-row.total { border-top: 1px solid #e2e8f0; padding-top: 10px; margin-top: 10px; font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 0; }
+        .card { background: #ffffff; border-radius: 20px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); width: 100%; max-width: 420px; padding: 24px 20px; text-align: center; position: relative; overflow: hidden; }
         
-        .notice-box { background: #fefce8; border-left: 4px solid #eab308; padding: 10px 12px; font-size: 12px; color: #854d0e; text-align: left; border-radius: 4px; margin-bottom: 20px; line-height: 1.4; }
+        .profile-section { margin-top: 10px; margin-bottom: 12px; position: relative; display: inline-block; }
+        .profile-img { width: 85px; height: 85px; border-radius: 50%; object-fit: cover; border: 3.5px solid #2563eb; padding: 2px; background: #fff; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2); }
+        .verified-badge { position: absolute; bottom: 4px; right: 2px; background: #2563eb; color: white; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; border: 2px solid white; }
         
-        .btn-pay { background: #2563eb; color: #ffffff; border: none; width: 100%; padding: 14px; font-size: 16px; font-weight: 700; border-radius: 10px; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3); }
+        .store-name { font-size: 19px; font-weight: 800; color: #0f172a; margin-bottom: 2px; line-height: 1.3; }
+        .store-sub { font-size: 13px; color: #64748b; font-weight: 600; margin-bottom: 16px; }
+        
+        .notice-box { background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 12px; font-size: 12px; color: #1e40af; text-align: left; border-radius: 10px; margin-bottom: 16px; line-height: 1.4; display: flex; align-items: center; gap: 8px; }
+        .notice-box.alert-high { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+        .notice-box.alert-high i { color: #dc2626 !important; }
+        
+        .bill-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; margin-bottom: 16px; text-align: left; }
+        .bill-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 14px; color: #475569; gap: 10px; }
+        .bill-row span { display: inline-flex; align-items: center; gap: 6px; }
+        .bill-row strong, .bill-row .val { text-align: right; color: #0f172a; font-weight: 600; }
+        .bill-row.total { border-top: 2px dashed #cbd5e1; padding-top: 12px; margin-top: 10px; font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 0; }
+        
+        .btn-pay { background: #2563eb; color: #ffffff; border: none; width: 100%; padding: 14px; font-size: 16px; font-weight: 700; border-radius: 12px; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35); display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
         .btn-pay:hover { background: #1d4ed8; }
-        .footer-note { font-size: 11px; color: #94a3b8; margin-top: 16px; display: block; }
+
+        .btn-wa-confirm { background: #16a34a; color: #ffffff; border: none; width: 100%; padding: 11px; font-size: 13px; font-weight: 700; border-radius: 10px; cursor: pointer; transition: all 0.2s; margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+        .btn-wa-confirm:hover { background: #15803d; }
+
+        .secondary-actions { display: flex; gap: 10px; margin-top: 10px; }
+        .btn-sec { flex: 1; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 10px; font-size: 12px; font-weight: 700; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
+        
+        .qr-modal { display: none; margin-top: 16px; padding: 16px; background: #ffffff; border: 2px solid #2563eb; border-radius: 14px; animation: fadeIn 0.3s ease; }
+        .qr-modal img { width: 180px; height: 180px; border-radius: 8px; }
+        .qr-actions { display: flex; gap: 8px; margin-top: 10px; justify-content: center; flex-wrap: wrap; }
+        .qr-mini-btn { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+        
+        .footer-note { font-size: 11px; color: #94a3b8; margin-top: 16px; display: block; font-weight: 500; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
 <body>
 
 <div class="card">
-    <span class="store-badge">✓ Verified Merchant</span>
-    <div class="store-name">जायसवाल किराना स्टोर</div>
-    <div class="store-sub">मिश्रौलिया (SJ) • बकाया भुगतान पोर्टल</div>
+    <!-- प्रोफाइल / शॉप फोटो -->
+    <div class="profile-section">
+        <img src="https://github.com/shinghamshivam108-stack.png" alt="Merchant" class="profile-img" id="merchantPhoto">
+        <div class="verified-badge"><i class="fa-solid fa-check"></i></div>
+    </div>
 
-    <div class="notice-box">
-        🔒 <b>सुरक्षित भुगतान:</b> 'ऑर्डर कन्फर्म करें' बटन पर क्लिक करते ही आपका UPI ऐप (PhonePe / GPay / Paytm) खुल जाएगा।
+    <div class="store-name">Jaiswal Kirana Store Mishrauliya SJ</div>
+    <div class="store-sub">ऑफ़िशियल डिजिटल पेमेंट पोर्टल</div>
+
+    <!-- उधारी अलर्ट नोटिस -->
+    <div class="notice-box" id="alertBox">
+        <i class="fa-solid fa-shield-halved" style="font-size: 18px; color: #2563eb;"></i>
+        <span id="alertText"><b>100% सुरक्षित भुगतान:</b> बटन दबाते ही आपका PhonePe / GPay / Paytm ऐप खुल जाएगा।</span>
     </div>
 
     <div class="bill-card">
         <div class="bill-row">
-            <span>ग्राहक का नाम:</span>
-            <strong id="displayName">ग्राहक</strong>
+            <span><i class="fa-regular fa-user"></i> ग्राहक का नाम:</span>
+            <strong id="displayName" style="color: #0f172a;">ग्राहक</strong>
         </div>
         <div class="bill-row">
-            <span>विवरण:</span>
-            <span>उधारी भुगतान</span>
+            <span><i class="fa-regular fa-file-lines"></i> विवरण:</span>
+            <span class="val">उधारी भुगतान</span>
+        </div>
+        <div class="bill-row" id="ageRow" style="display: none;">
+            <span><i class="fa-regular fa-clock"></i> बकाया अवधि:</span>
+            <span class="val" id="displayAge">-</span>
         </div>
         <div class="bill-row total">
-            <span>कुल राशि:</span>
+            <span>कुल देय राशि:</span>
             <span id="displayAmount" style="color: #2563eb;">₹0</span>
         </div>
     </div>
 
+    <!-- मेन पेमेंट बटन -->
     <button class="btn-pay" onclick="payNow()">
-        ✓ ऑर्डर कन्फर्म करें
+        <i class="fa-solid fa-bolt"></i> डायरेक्ट पेमेंट करें (UPI)
     </button>
 
-    <span class="footer-note">UPI ID: 6386623046-1@nyes</span>
+    <!-- भुगतान के बाद WhatsApp सूचना बटन -->
+    <a href="#" class="btn-wa-confirm" id="waConfirmBtn" target="_blank" rel="noopener">
+        <i class="fa-brands fa-whatsapp" style="font-size: 16px;"></i> भुगतान कर दिया? WhatsApp पर बताएं
+    </a>
+
+    <!-- हेल्प एवं QR स्कैनर बटन -->
+    <div class="secondary-actions">
+        <a href="tel:6386623046" class="btn-sec">
+            <i class="fa-solid fa-phone" style="color: #16a34a;"></i> सीधे कॉल करें
+        </a>
+        <button class="btn-sec" onclick="toggleQR()">
+            <i class="fa-solid fa-qrcode" style="color: #2563eb;"></i> QR से पे करें
+        </button>
+    </div>
+
+    <!-- QR कोड सेक्शन (अगर बटन काम न करे) -->
+    <div class="qr-modal" id="qrContainer">
+        <p style="font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 8px;">किसी भी UPI ऐप से यह QR कोड स्कैन करें:</p>
+        <img id="qrImage" src="" alt="UPI QR Code" crossorigin="anonymous">
+        <p style="font-size: 11px; color: #64748b; margin-top: 6px;">UPI ID: 6386623046-1@nyes</p>
+        <div class="qr-actions">
+            <button type="button" class="qr-mini-btn" onclick="downloadQR()">
+                <i class="fa-solid fa-download"></i> QR डाउनलोड
+            </button>
+            <button type="button" class="qr-mini-btn" onclick="copyUPI()">
+                <i class="fa-regular fa-copy"></i> UPI ID कॉपी
+            </button>
+        </div>
+    </div>
+
+    <span class="footer-note">Merchant ID: 6386623046-1@nyes • Verified SJ Portal</span>
 </div>
 
 <script>
     const urlParams = new URLSearchParams(window.location.search);
-    const amount = urlParams.get('am') || '0';
-    const name = urlParams.get('name') || 'ग्राहक';
+    let rawName = urlParams.get('name') || 'ग्राहक';
+    let rawAmount = urlParams.get('am') || '0';
+    let rawLevel = (urlParams.get('lvl') || '1').trim();
+    let rawDays = (urlParams.get('days') || '').trim();
+    let rawDue = (urlParams.get('due') || '').trim();
 
-    document.getElementById('displayName').innerText = decodeURIComponent(name);
-    document.getElementById('displayAmount').innerText = '₹' + amount;
+    // 1. नाम एवं रकम क्लीन करने का फ़िल्टर ([ ] अपने-आप हट जाएंगे)
+    let cleanName = decodeURIComponent(rawName).split('](')[0].replace(/[^\w\s\u0900-\u097F]/gi, '').trim();
+    let cleanAmount = rawAmount.replace(/[^0-9]/g, '');
 
+    const finalName = cleanName || 'ग्राहक';
+    const finalAmount = cleanAmount || '0';
+
+    document.getElementById('displayName').innerText = finalName;
+    document.getElementById('displayAmount').innerText = '₹' + finalAmount;
+
+    // 2. बकाया अवधि दिखाना (यदि लिंक में days या due दिया हो)
+    const cleanDays = rawDays.replace(/[^0-9]/g, '');
+    const cleanDue = rawDue.replace(/[^\w\s\u0900-\u097F\-]/gi, '').trim();
+    if (cleanDays || cleanDue) {
+        const ageText = cleanDays ? `${cleanDays} दिन पुराना बकाया` : `${cleanDue} से बकाया`;
+        document.getElementById('displayAge').innerText = ageText;
+        document.getElementById('ageRow').style.display = 'flex';
+    }
+
+    // 3. अलर्ट लेवल (lvl=2 होने पर रिमाइंडर अलर्ट स्टाइल)
+    if (rawLevel === '2') {
+        const box = document.getElementById('alertBox');
+        const txt = document.getElementById('alertText');
+        box.classList.add('alert-high');
+        txt.innerHTML = '<b>उधारी रिमाइंडर:</b> कृपया समय पर बकाया राशि का भुगतान करें। पेमेंट के बाद नीचे WhatsApp पर बताएं।';
+    }
+
+    const upiId = "6386623046-1@nyes";
+    const storeName = "Jaiswal Kirana Store Mishrauliya SJ";
+    const note = "Udhar Payment - " + finalName;
+    const upiUrl = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(storeName)}&am=${finalAmount}&cu=INR&tn=${encodeURIComponent(note)}`;
+
+    // 4. WhatsApp कन्फ़र्मेशन लिंक तैयार करना
+    const waMessage = `नमस्ते जायसवाल किराना स्टोर, मैंने ${finalName} की ओर से ₹${finalAmount} की उधारी का भुगतान कर दिया है।`;
+    document.getElementById('waConfirmBtn').href = `https://wa.me/916386623046?text=${encodeURIComponent(waMessage)}`;
+
+    // 5. ऑटो डायनेमिक QR कोड जनरेटर
+    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUrl)}`;
+    document.getElementById('qrImage').src = qrUrl;
+
+    // 6. डायरेक्ट UPI पेमेंट फंक्शन
     function payNow() {
-        if (!amount || amount === '0') {
-            alert('भुगतान राशि मान्य नहीं है!');
+        if (!cleanAmount || cleanAmount === '0') {
+            alert('कृपया वैध भुगतान राशि दर्ज करें!');
             return;
         }
-
-        const upiId = "6386623046-1@nyes";
-        const storeName = "Jaiswal Kirana Store";
-        const note = "Udhar Payment - " + name;
-
-        const upiUrl = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(storeName)}&am=${amount}&cu=INR&tn=${encodeURIComponent(note)}`;
-
         window.location.href = upiUrl;
+    }
+
+    // 7. QR कोड टोगल
+    function toggleQR() {
+        const qrBox = document.getElementById('qrContainer');
+        if (qrBox.style.display === 'block') {
+            qrBox.style.display = 'none';
+        } else {
+            qrBox.style.display = 'block';
+        }
+    }
+
+    // 8. QR डाउनलोड और UPI ID कॉपी
+    function downloadQR() {
+        const link = document.createElement('a');
+        link.href = qrUrl;
+        link.download = `UPI-QR-${finalAmount}.png`;
+        link.target = '_blank';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    function copyUPI() {
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(upiId).then(() => {
+                alert('UPI ID कॉपी हो गई: ' + upiId);
+            });
+        }
     }
 </script>
 
 </body>
 </html>
-
