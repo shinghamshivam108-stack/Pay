@@ -24,8 +24,8 @@
         
         .bill-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; margin-bottom: 16px; text-align: left; }
         .bill-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 14px; color: #475569; gap: 10px; }
-        .bill-row span { display: inline-flex; align-items: center; gap: 6px; }
-        .bill-row strong, .bill-row .val { text-align: right; color: #0f172a; font-weight: 600; }
+        .bill-row span { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .bill-row strong, .bill-row .val { text-align: right; color: #0f172a; font-weight: 600; word-break: break-word; }
         .bill-row.total { border-top: 2px dashed #cbd5e1; padding-top: 12px; margin-top: 10px; font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 0; }
         
         .btn-pay { background: #2563eb; color: #ffffff; border: none; width: 100%; padding: 14px; font-size: 16px; font-weight: 700; border-radius: 12px; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35); display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
@@ -37,10 +37,19 @@
         .secondary-actions { display: flex; gap: 10px; margin-top: 10px; }
         .btn-sec { flex: 1; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 10px; font-size: 12px; font-weight: 700; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
         
-        .qr-modal { display: none; margin-top: 16px; padding: 16px; background: #ffffff; border: 2px solid #2563eb; border-radius: 14px; animation: fadeIn 0.3s ease; }
-        .qr-modal img { width: 180px; height: 180px; border-radius: 8px; }
-        .qr-actions { display: flex; gap: 8px; margin-top: 10px; justify-content: center; flex-wrap: wrap; }
-        .qr-mini-btn { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+        /* डार्क स्टाइल QR कार्ड */
+        .qr-modal { display: none; margin-top: 16px; padding: 16px 14px; background: linear-gradient(160deg, #071324 0%, #0b2338 55%, #071926 100%); border: 2px solid #10b981; border-radius: 16px; animation: fadeIn 0.3s ease; color: #ffffff; box-shadow: 0 12px 24px rgba(2, 12, 27, 0.35); }
+        .qr-dark-title { font-size: 14px; font-weight: 800; color: #f8fafc; margin-bottom: 3px; }
+        .qr-dark-sub { font-size: 11px; color: #94a3b8; margin-bottom: 10px; }
+        .qr-frame { background: #092a38; border: 1.5px solid #2dd4bf; border-radius: 14px; padding: 12px; }
+        .qr-apps { font-size: 11px; font-weight: 700; color: #e2e8f0; margin-bottom: 8px; letter-spacing: 0.3px; }
+        .qr-box-white { background: #ffffff; padding: 10px; border-radius: 12px; display: inline-block; }
+        .qr-box-white img { width: 170px; height: 170px; display: block; border-radius: 6px; }
+        .qr-holder { font-size: 13px; font-weight: 800; color: #ffffff; margin-top: 8px; letter-spacing: 0.5px; }
+        .qr-upi { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
+        .qr-store-bar { margin-top: 10px; background: #0f766e; color: #ffffff; font-size: 12px; font-weight: 800; padding: 7px 10px; border-radius: 8px; }
+        .qr-actions { display: flex; gap: 8px; margin-top: 12px; justify-content: center; flex-wrap: wrap; }
+        .qr-mini-btn { background: rgba(255, 255, 255, 0.12); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.25); padding: 7px 11px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
         
         .footer-note { font-size: 11px; color: #94a3b8; margin-top: 16px; display: block; font-weight: 500; }
         
@@ -74,9 +83,17 @@
             <span><i class="fa-regular fa-file-lines"></i> विवरण:</span>
             <span class="val">उधारी भुगतान</span>
         </div>
-        <div class="bill-row" id="ageRow" style="display: none;">
-            <span><i class="fa-regular fa-clock"></i> बकाया अवधि:</span>
-            <span class="val" id="displayAge">-</span>
+        <div class="bill-row" id="dateRow" style="display: none;">
+            <span><i class="fa-regular fa-calendar"></i> बकाया तारीख:</span>
+            <span class="val" id="displayDate">-</span>
+        </div>
+        <div class="bill-row" id="dayRow" style="display: none;">
+            <span><i class="fa-regular fa-calendar-day"></i> दिन:</span>
+            <span class="val" id="displayDay">-</span>
+        </div>
+        <div class="bill-row" id="timeRow" style="display: none;">
+            <span><i class="fa-regular fa-clock"></i> समय:</span>
+            <span class="val" id="displayTime">-</span>
         </div>
         <div class="bill-row total">
             <span>कुल देय राशि:</span>
@@ -104,14 +121,22 @@
         </button>
     </div>
 
-    <!-- QR कोड सेक्शन (अगर बटन काम न करे) -->
+    <!-- डार्क स्टाइल QR कार्ड -->
     <div class="qr-modal" id="qrContainer">
-        <p style="font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 8px;">किसी भी UPI ऐप से यह QR कोड स्कैन करें:</p>
-        <img id="qrImage" src="" alt="UPI QR Code" crossorigin="anonymous">
-        <p style="font-size: 11px; color: #64748b; margin-top: 6px;">UPI ID: 6386623046-1@nyes</p>
+        <div class="qr-dark-title">डिजिटल भुगतान स्वीकार है</div>
+        <div class="qr-dark-sub">अब भुगतान करें आसान और सुरक्षित तरीके से</div>
+        <div class="qr-frame">
+            <div class="qr-apps">Pay using any UPI app • GPay | PhonePe | Paytm | Navi</div>
+            <div class="qr-box-white">
+                <img id="qrImage" src="" alt="UPI QR Code" crossorigin="anonymous">
+            </div>
+            <div class="qr-holder">SHIVAM JAISWAL</div>
+            <div class="qr-upi">UPI ID : 6386623046-1@nyes</div>
+        </div>
+        <div class="qr-store-bar">जायसवाल किराना स्टोर (मिश्रौलिया)</div>
         <div class="qr-actions">
-            <button type="button" class="qr-mini-btn" onclick="downloadQR()">
-                <i class="fa-solid fa-download"></i> QR डाउनलोड
+            <button type="button" class="qr-mini-btn" onclick="saveStyledQRToGallery()">
+                <i class="fa-solid fa-download"></i> गैलरी में QR सेव करें
             </button>
             <button type="button" class="qr-mini-btn" onclick="copyUPI()">
                 <i class="fa-regular fa-copy"></i> UPI ID कॉपी
@@ -124,32 +149,44 @@
 
 <script>
     const urlParams = new URLSearchParams(window.location.search);
-    let rawName = urlParams.get('name') || 'ग्राहक';
-    let rawAmount = urlParams.get('am') || '0';
-    let rawLevel = (urlParams.get('lvl') || '1').trim();
-    let rawDays = (urlParams.get('days') || '').trim();
-    let rawDue = (urlParams.get('due') || '').trim();
+    const rawName = urlParams.get('name') || 'ग्राहक';
+    const rawAmount = urlParams.get('am') || '0';
+    const rawDate = urlParams.get('date') || '';
+    const rawDay = urlParams.get('day') || '';
+    const rawTime = urlParams.get('time') || '';
+    const rawLevel = (urlParams.get('lvl') || '1').trim();
 
-    // 1. नाम एवं रकम क्लीन करने का फ़िल्टर ([ ] अपने-आप हट जाएंगे)
-    let cleanName = decodeURIComponent(rawName).split('](')[0].replace(/[^\w\s\u0900-\u097F]/gi, '').trim();
-    let cleanAmount = rawAmount.replace(/[^0-9]/g, '');
+    function cleanText(val) {
+        return decodeURIComponent(val || '')
+            .split('](')[0]
+            .replace(/[\[\]]/g, '')
+            .replace(/[^\w\s\u0900-\u097F:/.-]/gi, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
 
-    const finalName = cleanName || 'ग्राहक';
-    const finalAmount = cleanAmount || '0';
+    const finalName = cleanText(rawName) || 'ग्राहक';
+    const finalAmount = (rawAmount || '0').replace(/[^0-9]/g, '') || '0';
+    const finalDate = cleanText(rawDate);
+    const finalDay = cleanText(rawDay);
+    const finalTime = cleanText(rawTime);
 
     document.getElementById('displayName').innerText = finalName;
     document.getElementById('displayAmount').innerText = '₹' + finalAmount;
 
-    // 2. बकाया अवधि दिखाना (यदि लिंक में days या due दिया हो)
-    const cleanDays = rawDays.replace(/[^0-9]/g, '');
-    const cleanDue = rawDue.replace(/[^\w\s\u0900-\u097F\-]/gi, '').trim();
-    if (cleanDays || cleanDue) {
-        const ageText = cleanDays ? `${cleanDays} दिन पुराना बकाया` : `${cleanDue} से बकाया`;
-        document.getElementById('displayAge').innerText = ageText;
-        document.getElementById('ageRow').style.display = 'flex';
+    if (finalDate) {
+        document.getElementById('displayDate').innerText = finalDate;
+        document.getElementById('dateRow').style.display = 'flex';
+    }
+    if (finalDay) {
+        document.getElementById('displayDay').innerText = finalDay;
+        document.getElementById('dayRow').style.display = 'flex';
+    }
+    if (finalTime) {
+        document.getElementById('displayTime').innerText = finalTime;
+        document.getElementById('timeRow').style.display = 'flex';
     }
 
-    // 3. अलर्ट लेवल (lvl=2 होने पर रिमाइंडर अलर्ट स्टाइल)
     if (rawLevel === '2') {
         const box = document.getElementById('alertBox');
         const txt = document.getElementById('alertText');
@@ -162,42 +199,119 @@
     const note = "Udhar Payment - " + finalName;
     const upiUrl = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(storeName)}&am=${finalAmount}&cu=INR&tn=${encodeURIComponent(note)}`;
 
-    // 4. WhatsApp कन्फ़र्मेशन लिंक तैयार करना
-    const waMessage = `नमस्ते जायसवाल किराना स्टोर, मैंने ${finalName} की ओर से ₹${finalAmount} की उधारी का भुगतान कर दिया है।`;
+    const metaInfo = [finalDate, finalDay, finalTime].filter(Boolean).join(' • ');
+    const waMessage = `नमस्ते जायसवाल किराना स्टोर, मैंने ${finalName} की ओर से ₹${finalAmount}${metaInfo ? ' (' + metaInfo + ')' : ''} की उधारी का भुगतान कर दिया है।`;
     document.getElementById('waConfirmBtn').href = `https://wa.me/916386623046?text=${encodeURIComponent(waMessage)}`;
 
-    // 5. ऑटो डायनेमिक QR कोड जनरेटर
-    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUrl)}`;
-    document.getElementById('qrImage').src = qrUrl;
+    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=10&data=${encodeURIComponent(upiUrl)}`;
+    const qrImgEl = document.getElementById('qrImage');
+    qrImgEl.src = qrUrl;
 
-    // 6. डायरेक्ट UPI पेमेंट फंक्शन
     function payNow() {
-        if (!cleanAmount || cleanAmount === '0') {
+        if (!finalAmount || finalAmount === '0') {
             alert('कृपया वैध भुगतान राशि दर्ज करें!');
             return;
         }
         window.location.href = upiUrl;
     }
 
-    // 7. QR कोड टोगल
     function toggleQR() {
         const qrBox = document.getElementById('qrContainer');
-        if (qrBox.style.display === 'block') {
-            qrBox.style.display = 'none';
-        } else {
-            qrBox.style.display = 'block';
-        }
+        qrBox.style.display = (qrBox.style.display === 'block') ? 'none' : 'block';
     }
 
-    // 8. QR डाउनलोड और UPI ID कॉपी
-    function downloadQR() {
-        const link = document.createElement('a');
-        link.href = qrUrl;
-        link.download = `UPI-QR-${finalAmount}.png`;
-        link.target = '_blank';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
+    // डार्क स्टाइल + इनबिल्ट पेमेंट QR की इमेज बनाकर डाउनलोड/गैलरी में सेव करना
+    function saveStyledQRToGallery() {
+        const canvas = document.createElement('canvas');
+        canvas.width = 600;
+        canvas.height = 820;
+        const ctx = canvas.getContext('2d');
+
+        // डार्क बैकग्राउंड
+        const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        grad.addColorStop(0, '#061120');
+        grad.addColorStop(0.55, '#0b2238');
+        grad.addColorStop(1, '#061724');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // शीर्षक
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.font = 'bold 34px sans-serif';
+        ctx.fillText('डिजिटल भुगतान स्वीकार है', 300, 72);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '20px sans-serif';
+        ctx.fillText('अब भुगतान करें आसान और सुरक्षित तरीके से', 300, 110);
+
+        // इनर कार्ड बॉर्डर
+        ctx.strokeStyle = '#2dd4bf';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(55, 140, 490, 540, 24);
+        ctx.stroke();
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = 'bold 20px sans-serif';
+        ctx.fillText('Pay using any UPI app (₹' + finalAmount + ')', 300, 182);
+
+        // सफ़ेद QR बॉक्स
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.roundRect(165, 205, 270, 270, 18);
+        ctx.fill();
+
+        const drawAndSave = () => {
+            try {
+                ctx.drawImage(qrImgEl, 180, 220, 240, 240);
+            } catch (e) {}
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 26px sans-serif';
+            ctx.fillText('SHIVAM JAISWAL', 300, 525);
+
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = '20px sans-serif';
+            ctx.fillText('UPI ID : ' + upiId, 300, 562);
+
+            ctx.fillStyle = '#86efac';
+            ctx.font = 'bold 22px sans-serif';
+            ctx.fillText('देय राशि: ₹' + finalAmount, 300, 605);
+
+            // नीचे स्टोर बार
+            ctx.fillStyle = '#0f766e';
+            ctx.beginPath();
+            ctx.roundRect(55, 710, 490, 64, 14);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 24px sans-serif';
+            ctx.fillText('जायसवाल किराना स्टोर (मिश्रौलिया)', 300, 750);
+
+            canvas.toBlob((blob) => {
+                if (!blob) {
+                    alert('QR इमेज बनाने में समस्या आई।');
+                    return;
+                }
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `Jaiswal-Kirana-QR-Rs-${finalAmount}.png`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+                alert('QR इमेज डाउनलोड हो गई है—गैलरी/डाउनलोड फ़ोल्डर में चेक करें।');
+            }, 'image/png');
+        };
+
+        if (qrImgEl.complete && qrImgEl.naturalWidth > 0) {
+            drawAndSave();
+        } else {
+            qrImgEl.onload = drawAndSave;
+            qrImgEl.onerror = drawAndSave;
+        }
     }
 
     function copyUPI() {
