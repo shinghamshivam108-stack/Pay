@@ -149,27 +149,23 @@
 
 <script>
     const urlParams = new URLSearchParams(window.location.search);
-    const rawName = urlParams.get('name') || 'ग्राहक';
-    const rawAmount = urlParams.get('am') || '0';
-    const rawDate = urlParams.get('date') || '';
-    const rawDay = urlParams.get('day') || '';
-    const rawTime = urlParams.get('time') || '';
-    const rawLevel = (urlParams.get('lvl') || '1').trim();
 
-    function cleanText(val) {
-        return decodeURIComponent(val || '')
-            .split('](')[0]
+    function cleanParam(val) {
+        if (!val) return '';
+        let decoded = val;
+        try { decoded = decodeURIComponent(val); } catch (e) {}
+        return decoded
             .replace(/[\[\]]/g, '')
-            .replace(/[^\w\s\u0900-\u097F:/.-]/gi, ' ')
             .replace(/\s+/g, ' ')
             .trim();
     }
 
-    const finalName = cleanText(rawName) || 'ग्राहक';
-    const finalAmount = (rawAmount || '0').replace(/[^0-9]/g, '') || '0';
-    const finalDate = cleanText(rawDate);
-    const finalDay = cleanText(rawDay);
-    const finalTime = cleanText(rawTime);
+    const finalName = cleanParam(urlParams.get('name')) || 'ग्राहक';
+    const finalAmount = cleanParam(urlParams.get('am')).replace(/[^0-9]/g, '') || '0';
+    const finalDate = cleanParam(urlParams.get('date'));
+    const finalDay = cleanParam(urlParams.get('day'));
+    const finalTime = cleanParam(urlParams.get('time'));
+    const rawLevel = cleanParam(urlParams.get('lvl')) || '1';
 
     document.getElementById('displayName').innerText = finalName;
     document.getElementById('displayAmount').innerText = '₹' + finalAmount;
@@ -220,14 +216,12 @@
         qrBox.style.display = (qrBox.style.display === 'block') ? 'none' : 'block';
     }
 
-    // डार्क स्टाइल + इनबिल्ट पेमेंट QR की इमेज बनाकर डाउनलोड/गैलरी में सेव करना
     function saveStyledQRToGallery() {
         const canvas = document.createElement('canvas');
         canvas.width = 600;
         canvas.height = 820;
         const ctx = canvas.getContext('2d');
 
-        // डार्क बैकग्राउंड
         const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
         grad.addColorStop(0, '#061120');
         grad.addColorStop(0.55, '#0b2238');
@@ -235,7 +229,6 @@
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        // शीर्षक
         ctx.fillStyle = '#ffffff';
         ctx.textAlign = 'center';
         ctx.font = 'bold 34px sans-serif';
@@ -245,7 +238,6 @@
         ctx.font = '20px sans-serif';
         ctx.fillText('अब भुगतान करें आसान और सुरक्षित तरीके से', 300, 110);
 
-        // इनर कार्ड बॉर्डर
         ctx.strokeStyle = '#2dd4bf';
         ctx.lineWidth = 3;
         ctx.beginPath();
@@ -256,7 +248,6 @@
         ctx.font = 'bold 20px sans-serif';
         ctx.fillText('Pay using any UPI app (₹' + finalAmount + ')', 300, 182);
 
-        // सफ़ेद QR बॉक्स
         ctx.fillStyle = '#ffffff';
         ctx.beginPath();
         ctx.roundRect(165, 205, 270, 270, 18);
@@ -279,7 +270,6 @@
             ctx.font = 'bold 22px sans-serif';
             ctx.fillText('देय राशि: ₹' + finalAmount, 300, 605);
 
-            // नीचे स्टोर बार
             ctx.fillStyle = '#0f766e';
             ctx.beginPath();
             ctx.roundRect(55, 710, 490, 64, 14);
