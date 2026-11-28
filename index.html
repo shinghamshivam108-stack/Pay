@@ -71,7 +71,7 @@
     <!-- उधारी अलर्ट नोटिस -->
     <div class="notice-box" id="alertBox">
         <i class="fa-solid fa-shield-halved" style="font-size: 18px; color: #2563eb;"></i>
-        <span id="alertText"><b>100% सुरक्षित भुगतान:</b> बटन दबाते ही आपका PhonePe / GPay / Paytm ऐप खुल जाएगा।</span>
+        <span id="alertText"><b>100% सुरक्षित भुगतान:</b> बटन दबाते ही आपका PhonePe / GPay / Paytm ऐप खुल जाएगा। पेमेंट के बाद नीचे WhatsApp पर अवश्य बताएं।</span>
     </div>
 
     <div class="bill-card">
@@ -150,38 +150,56 @@
 <script>
     const urlParams = new URLSearchParams(window.location.search);
 
-    function cleanParam(val) {
-        if (!val) return '';
-        let decoded = val;
-        try { decoded = decodeURIComponent(val); } catch (e) {}
-        return decoded
-            .replace(/[\[\]]/g, '')
-            .replace(/\s+/g, ' ')
-            .trim();
-    }
+function fix(val) {
+    if (!val) return '';
+    let decoded = val;
+    try { decoded = decodeURIComponent(val); } catch (e) {}
+    return decoded
+        .replace(/[\[\]]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
 
-    const finalName = cleanParam(urlParams.get('name')) || 'ग्राहक';
-    const finalAmount = cleanParam(urlParams.get('am')).replace(/[^0-9]/g, '') || '0';
-    const finalDate = cleanParam(urlParams.get('date'));
-    const finalDay = cleanParam(urlParams.get('day'));
-    const finalTime = cleanParam(urlParams.get('time'));
-    const rawLevel = cleanParam(urlParams.get('lvl')) || '1';
+// 'कलका' -> 'कल का', 'आजका' -> 'आज का', 'परसोंका' -> 'परसों का'
+function formatDayWithSpace(d) {
+    if (!d) return '';
+    return d
+        .replace(/^(आज|कल|परसों)का$/i, '$1 का')
+        .replace(/(सोमवार|मंगलवार|बुधवार|गुरुवार|बृहस्पतिवार|शुक्रवार|शनिवार|रविवार)का$/i, '$1 का');
+}
 
-    document.getElementById('displayName').innerText = finalName;
-    document.getElementById('displayAmount').innerText = '₹' + finalAmount;
+// '08:30AM' -> '08:30 AM', '05:15PM' -> '05:15 PM'
+function formatTimeWithSpace(t, ap) {
+    let combined = t || '';
+    if (ap) {
+        combined = (combined + ' ' + ap).trim();
+    }
+    return combined.replace(/(\d)(AM|PM)\b/gi, '$1 $2').replace(/\s+/g, ' ').trim();
+}
 
-    if (finalDate) {
-        document.getElementById('displayDate').innerText = finalDate;
-        document.getElementById('dateRow').style.display = 'flex';
-    }
-    if (finalDay) {
-        document.getElementById('displayDay').innerText = finalDay;
-        document.getElementById('dayRow').style.display = 'flex';
-    }
-    if (finalTime) {
-        document.getElementById('displayTime').innerText = finalTime;
-        document.getElementById('timeRow').style.display = 'flex';
-    }
+const finalName = fix(urlParams.get('name')) || 'ग्राहक';
+const finalAmount = fix(urlParams.get('am')).replace(/[^0-9]/g, '') || '0';
+const finalDate = fix(urlParams.get('date'));
+const finalDay = formatDayWithSpace(fix(urlParams.get('day')));
+const finalTime = formatTimeWithSpace(fix(urlParams.get('time')), fix(urlParams.get('ampm')));
+const rawLevel = fix(urlParams.get('lvl')) || '1';
+
+document.getElementById('displayName').innerText = finalName;
+document.getElementById('displayAmount').innerText = '₹' + finalAmount;
+
+if (finalDate) {
+    document.getElementById('displayDate').innerText = finalDate;
+    document.getElementById('dateRow').style.display = 'flex';
+}
+if (finalDay) {
+    document.getElementById('displayDay').innerText = finalDay;
+    document.getElementById('dayRow').style.display = 'flex';
+}
+if (finalTime) {
+    document.getElementById('displayTime').innerText = finalTime;
+    document.getElementById('timeRow').style.display = 'flex';
+}
+    
 
     if (rawLevel === '2') {
         const box = document.getElementById('alertBox');
